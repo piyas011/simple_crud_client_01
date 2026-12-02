@@ -9,10 +9,21 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 
 const UsersCard = ({ user }) => {
-  const handleDeleteUser = (id) => {
-    console.log(id)
+  const { _id } = user
+  const router = useRouter()
+  //
+  const handleDeleteUser = async (id) => {
+    const res = await fetch(`http://localhost:8000/users/${id}`, {
+      method: "DELETE",
+    })
+
+    const afterDelete = await res.json()
+    if (afterDelete.deletedCount > 0) {
+      router.refresh()
+    }
   }
 
   return (
@@ -28,7 +39,7 @@ const UsersCard = ({ user }) => {
         </CardHeader>
         <CardFooter>
           {/*  */}
-          <Link href={`/users/${user._id}`}>
+          <Link href={`/users/${_id}`}>
             <Button className="w-full">View User</Button>
           </Link>
           {/*  */}
