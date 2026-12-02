@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/card"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
+import UpdateUserDialog from "./UpdateUserDialog"
 
 const UsersCard = ({ user }) => {
   const { _id } = user
@@ -43,7 +44,8 @@ const UsersCard = ({ user }) => {
             <Button className="w-full">View User</Button>
           </Link>
           {/*  */}
-          <Button className="mx-4">Edit</Button>
+          {/* <Button className="mx-4">Edit</Button> */}
+          <UpdateUserDialog user={user} />
           {/*  */}
           <Button
             onClick={() => {
